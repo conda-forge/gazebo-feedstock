@@ -35,7 +35,7 @@ ffmpeg:
 glib:
 - '2'
 graphviz:
-- '14'
+- '16'
 hdf5:
 - 1.14.6
 libabseil:

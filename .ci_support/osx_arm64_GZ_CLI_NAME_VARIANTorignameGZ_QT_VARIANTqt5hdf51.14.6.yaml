@@ -13,7 +13,7 @@ bzip2:
 c_compiler:
 - clang
 c_compiler_version:
-- '21'
+- '22'
 c_stdlib:
 - macosx_deployment_target
 c_stdlib_version:
@@ -27,7 +27,7 @@ curl:
 cxx_compiler:
 - clangxx
 cxx_compiler_version:
-- '21'
+- '22'
 dartsim_cpp:
 - '6.19'
 ffmpeg:
@@ -35,7 +35,7 @@ ffmpeg:
 glib:
 - '2'
 graphviz:
-- '14'
+- '16'
 hdf5:
 - 1.14.6
 libabseil:

@@ -9,7 +9,7 @@ About gazebo
 
 Home: http://classic.gazebosim.org/
 
-Package license: Apache-2.0
+Package license: Apache-2.0 AND BSD-3-Clause
 
 Summary: Gazebo Classic robot simulator for research, design, and development.
 
@@ -19,8 +19,9 @@ To simplify migration to gz-sim, we want to permit to side-by-side installation 
 So, this feedstock is building two different variants of the `gazebo` conda package:
   * One that contains `origname` in its build string that has higher priority and is installed if libgz-tools2 is not installed, that uses `gz` as the name for the cli helper of gazebo classic. This variant cannot be installed if `libgz-tools2` is installed. For forward compatibility, this variant also installs a `gz11` command.
   * One that contains `gzcompatname` that is co-installable with libgz-tools2, but that renames the `gz` commmand line tool to `gz11`.
-Each of them is also built against Qt 6, with `qt6` at the start of the build string
-(for example `gazebo=*=qt6*`); the Qt 5 builds stay the default.
+Each of them is built against Qt 5 and against Qt 6, with `qt5` or `qt6` at the start of
+the build string (for example `gazebo=*=qt6*`); the Qt 5 builds stay the default.
+Packages built against gazebo keep the Qt variant they were built with (run_exports).
 
 About gazebo
 ------------
@@ -37,8 +38,9 @@ To simplify migration to gz-sim, we want to permit to side-by-side installation 
 So, this feedstock is building two different variants of the `gazebo` conda package:
   * One that contains `origname` in its build string that has higher priority and is installed if libgz-tools2 is not installed, that uses `gz` as the name for the cli helper of gazebo classic. This variant cannot be installed if `libgz-tools2` is installed. For forward compatibility, this variant also installs a `gz11` command.
   * One that contains `gzcompatname` that is co-installable with libgz-tools2, but that renames the `gz` commmand line tool to `gz11`.
-Each of them is also built against Qt 6, with `qt6` at the start of the build string
-(for example `gazebo=*=qt6*`); the Qt 5 builds stay the default.
+Each of them is built against Qt 5 and against Qt 6, with `qt5` or `qt6` at the start of
+the build string (for example `gazebo=*=qt6*`); the Qt 5 builds stay the default.
+Packages built against gazebo keep the Qt variant they were built with (run_exports).
 
 Current build status
 ====================
@@ -118,62 +120,6 @@ Current build status
               <td>
                 <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=8325&branchName=main">
                   <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/gazebo-feedstock?branchName=main&jobName=osx&configuration=osx%20osx_64_GZ_CLI_NAME_VARIANTorignameGZ_QT_VARIANTqt6hdf52" alt="variant">
-                </a>
-              </td>
-            </tr><tr>
-              <td>osx_arm64_GZ_CLI_NAME_VARIANTgzcompatnameGZ_QT_VARIANTqt5hdf51.14.6</td>
-              <td>
-                <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=8325&branchName=main">
-                  <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/gazebo-feedstock?branchName=main&jobName=osx&configuration=osx%20osx_arm64_GZ_CLI_NAME_VARIANTgzcompatnameGZ_QT_VARIANTqt5hdf51.14.6" alt="variant">
-                </a>
-              </td>
-            </tr><tr>
-              <td>osx_arm64_GZ_CLI_NAME_VARIANTgzcompatnameGZ_QT_VARIANTqt5hdf52</td>
-              <td>
-                <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=8325&branchName=main">
-                  <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/gazebo-feedstock?branchName=main&jobName=osx&configuration=osx%20osx_arm64_GZ_CLI_NAME_VARIANTgzcompatnameGZ_QT_VARIANTqt5hdf52" alt="variant">
-                </a>
-              </td>
-            </tr><tr>
-              <td>osx_arm64_GZ_CLI_NAME_VARIANTgzcompatnameGZ_QT_VARIANTqt6hdf51.14.6</td>
-              <td>
-                <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=8325&branchName=main">
-                  <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/gazebo-feedstock?branchName=main&jobName=osx&configuration=osx%20osx_arm64_GZ_CLI_NAME_VARIANTgzcompatnameGZ_QT_VARIANTqt6hdf51.14.6" alt="variant">
-                </a>
-              </td>
-            </tr><tr>
-              <td>osx_arm64_GZ_CLI_NAME_VARIANTgzcompatnameGZ_QT_VARIANTqt6hdf52</td>
-              <td>
-                <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=8325&branchName=main">
-                  <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/gazebo-feedstock?branchName=main&jobName=osx&configuration=osx%20osx_arm64_GZ_CLI_NAME_VARIANTgzcompatnameGZ_QT_VARIANTqt6hdf52" alt="variant">
-                </a>
-              </td>
-            </tr><tr>
-              <td>osx_arm64_GZ_CLI_NAME_VARIANTorignameGZ_QT_VARIANTqt5hdf51.14.6</td>
-              <td>
-                <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=8325&branchName=main">
-                  <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/gazebo-feedstock?branchName=main&jobName=osx&configuration=osx%20osx_arm64_GZ_CLI_NAME_VARIANTorignameGZ_QT_VARIANTqt5hdf51.14.6" alt="variant">
-                </a>
-              </td>
-            </tr><tr>
-              <td>osx_arm64_GZ_CLI_NAME_VARIANTorignameGZ_QT_VARIANTqt5hdf52</td>
-              <td>
-                <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=8325&branchName=main">
-                  <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/gazebo-feedstock?branchName=main&jobName=osx&configuration=osx%20osx_arm64_GZ_CLI_NAME_VARIANTorignameGZ_QT_VARIANTqt5hdf52" alt="variant">
-                </a>
-              </td>
-            </tr><tr>
-              <td>osx_arm64_GZ_CLI_NAME_VARIANTorignameGZ_QT_VARIANTqt6hdf51.14.6</td>
-              <td>
-                <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=8325&branchName=main">
-                  <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/gazebo-feedstock?branchName=main&jobName=osx&configuration=osx%20osx_arm64_GZ_CLI_NAME_VARIANTorignameGZ_QT_VARIANTqt6hdf51.14.6" alt="variant">
-                </a>
-              </td>
-            </tr><tr>
-              <td>osx_arm64_GZ_CLI_NAME_VARIANTorignameGZ_QT_VARIANTqt6hdf52</td>
-              <td>
-                <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=8325&branchName=main">
-                  <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/gazebo-feedstock?branchName=main&jobName=osx&configuration=osx%20osx_arm64_GZ_CLI_NAME_VARIANTorignameGZ_QT_VARIANTqt6hdf52" alt="variant">
                 </a>
               </td>
             </tr>

@@ -147,7 +147,9 @@ requirements:
     - if: not win
       then: bullet-cpp
     - dartsim-cpp
-    - simbody
+    # simbody 3.9 requires C++20 (also from everything linking to it), but the headers of
+    # ogre 1.10 do not compile as C++20 (they use std::allocator<void>::const_pointer)
+    - simbody <3.9
     - hdf5
     - openal-soft
     - libode

@@ -4,7 +4,7 @@ context:
   name: gazebo
   version: "11.15.1"
   major_version: ${{ (version | split('.'))[0] }}
-  build_number: 24
+  build_number: 25
   # The origname variant gets a higher build number so that it has higher priority,
   # and so do the Qt 5 builds over the Qt 6 ones (see conda_build_config.yaml)
   variant_build_number: ${{ build_number + (200 if GZ_CLI_NAME_VARIANT == "origname" else 0) + (100 if GZ_QT_VARIANT == "qt5" else 0) }}
@@ -147,7 +147,9 @@ requirements:
     - if: not win
       then: bullet-cpp
     - dartsim-cpp
-    - simbody
+    # simbody 3.9 requires C++20 (also from everything linking to it), but the headers of
+    # ogre 1.10 do not compile as C++20 (they use std::allocator<void>::const_pointer)
+    - simbody <3.9
     - hdf5
     - openal-soft
     - libode
